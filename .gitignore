@@ -1,0 +1,25 @@
+# OS が勝手に作るファイル
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# エディタの設定
+.vscode/
+.idea/
+*.swp
+
+# Node.js（npx wrangler などを使ったとき）
+node_modules/
+npm-debug.log*
+
+# Cloudflare の CLI（wrangler）が作る作業用フォルダ
+.wrangler/
+
+# 秘密の情報（このサイトでは使っていないが、うっかり上げないための保険）
+.env
+.env.*
+.dev.vars
+
+# ログ
+*.log
+dist/

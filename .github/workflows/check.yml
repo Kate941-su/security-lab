@@ -1,0 +1,16 @@
+# GitHub に push したときにも公開前チェックを走らせる（結果は GitHub の Actions タブに出る）
+name: 公開前チェック
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build # 最後に tools/check.mjs が動く

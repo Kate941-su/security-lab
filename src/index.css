@@ -1,0 +1,146 @@
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* クラス名を探す場所。説明文やチェック用スクリプトの中の例を拾わないように限定する */
+@source "../src";
+@source "../labs";
+
+/* 明るい・暗いの切り替えは OS の設定に合わせる（切り替えボタンは置かない） */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+/*
+ * サイト全体の色・書体・角丸はここだけで決める。各ページに色を直接書かない。
+ * グラデーションと紫（インディゴ・バイオレット含む）は使わない。tools/check.mjs が確認する。
+ */
+:root {
+  color-scheme: light dark;
+  --radius: 6px;
+
+  --background: #fbfbfa;
+  --foreground: #17212b;
+  --card: #ffffff;
+  --card-foreground: #17212b;
+  --popover: #ffffff;
+  --popover-foreground: #17212b;
+  --primary: #0b6e99;
+  --primary-foreground: #ffffff;
+  --secondary: #eef3f6;
+  --secondary-foreground: #17212b;
+  --muted: #eef3f6;
+  --muted-foreground: #51606e;
+  --accent: #eef3f6;
+  --accent-foreground: #17212b;
+  --destructive: #b3261e;
+  --border: #d3dbe1;
+  --input: #8494a1;
+  --ring: #0b6e99;
+
+  /* このサイトで足した色 */
+  --success: #17693a;
+  --warning: #fff3d1;
+  --warning-foreground: #573f00;
+  --trap: #ffb02e;
+  --trap-foreground: #2b1400;
+  /* コード表示の面は、明るい画面でも暗い色にする */
+  --code: #17212b;
+  --code-foreground: #e6ecf0;
+  --code-muted: #93a3af;
+  --code-input: #ffd54a;
+  --code-value: #7cc4e4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #12171b;
+    --foreground: #e4eaee;
+    --card: #181f24;
+    --card-foreground: #e4eaee;
+    --popover: #181f24;
+    --popover-foreground: #e4eaee;
+    --primary: #62b6d9;
+    --primary-foreground: #0b1a22;
+    --secondary: #222c33;
+    --secondary-foreground: #e4eaee;
+    --muted: #222c33;
+    --muted-foreground: #a3b2bd;
+    --accent: #222c33;
+    --accent-foreground: #e4eaee;
+    --destructive: #ff8a80;
+    --border: #303c44;
+    --input: #6b7c88;
+    --ring: #62b6d9;
+    --success: #74d69a;
+    --warning: #2c2510;
+    --warning-foreground: #f3d98a;
+    --code: #0b0f12;
+  }
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  --font-heading: var(--font-sans);
+  --font-mono: "IBM Plex Mono", "IBM Plex Sans JP", ui-monospace, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-trap: var(--trap);
+  --color-trap-foreground: var(--trap-foreground);
+  --color-code: var(--code);
+  --color-code-foreground: var(--code-foreground);
+  --color-code-muted: var(--code-muted);
+  --color-code-input: var(--code-input);
+  --color-code-value: var(--code-value);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  :not(pre) > code {
+    overflow-wrap: anywhere;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
